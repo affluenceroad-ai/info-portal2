@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>セキュリティの警告</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Meiryo", "Yu Gothic", sans-serif;
+    line-height: 1.7;
+  }
+
+  /* ========== 偽の警告画面（青いウィンドウズ風） ========== */
+  #warn {
+    min-height: 100%;
+    background: #0a5bd3;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+  .warn-box {
+    max-width: 680px;
+    width: 100%;
+    text-align: center;
+  }
+  .warn-icon { margin: 0 auto 12px; width: 72px; height: 72px; }
+  .warn-box h1 {
+    font-size: 26px;
+    margin: 4px 0 10px;
+    font-weight: bold;
+  }
+  .warn-box .lead {
+    font-size: 17px;
+    margin: 0 0 18px;
+  }
+  .warn-code {
+    font-size: 13px;
+    color: #cfe0ff;
+    margin: 0 0 22px;
+  }
+  .warn-panel {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 10px;
+    padding: 18px 16px;
+    margin: 0 0 20px;
+  }
+  .warn-panel p { margin: 6px 0; font-size: 15px; }
+  .tel-num {
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 6px 0 2px;
+  }
+  .btn-call {
+    display: inline-block;
+    background: #e11900;
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    padding: 16px 34px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #a81200;
+  }
+  .btn-call:active { transform: translateY(2px); box-shadow: 0 1px 0 #a81200; }
+  .btn-ignore {
+    display: block;
+    margin: 16px auto 0;
+    background: transparent;
+    color: #dbe7ff;
+    border: none;
+    font-size: 13px;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  /* ========== 訓練であることを伝える画面 ========== */
+  #reveal { display: none; background: #f5f5f5; color: #222; min-height: 100%; }
+  .container { max-width: 720px; margin: 0 auto; padding: 16px; }
+  .alert {
+    background: #fff3cd; border: 2px solid #d97706; border-radius: 8px;
+    padding: 24px 20px; margin: 16px 0; text-align: center;
+  }
+  .alert h1 { font-size: 22px; margin: 0 0 10px; color: #92400e; }
+  .alert p.subtitle { font-size: 16px; color: #92400e; margin: 0; font-weight: bold; }
+  .section { background: #fff; border-radius: 8px; padding: 20px; margin: 16px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .section h2 { font-size: 18px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e5e7eb; }
+  .section p { margin: 8px 0; font-size: 15px; }
+  .section-info h2 { color: #047857; border-bottom-color: #d1fae5; }
+  .section-howto h2 { color: #1d4ed8; border-bottom-color: #dbeafe; }
+  .section-howto ol { padding-left: 24px; margin: 8px 0; }
+  .section-howto li { margin: 10px 0; font-size: 15px; }
+  .section-howto li strong { color: #1d4ed8; }
+  .flags li { margin: 8px 0; font-size: 15px; }
+  .highlight { background: #fef3c7; padding: 2px 6px; border-radius: 3px; font-weight: bold; }
+  .footer { text-align: center; font-size: 13px; color: #6b7280; padding: 24px 16px 32px; }
+</style>
+</head>
+<body>
+
+<!-- ================= 偽の警告画面 ================= -->
+<div id="warn">
+  <div class="warn-box">
+    <svg class="warn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M12 2L1 21h22L12 2z" fill="#ffd21f" stroke="#fff" stroke-width="0.6"/>
+      <rect x="11" y="9" width="2" height="6" rx="1" fill="#0a5bd3"/>
+      <rect x="11" y="16.5" width="2" height="2" rx="1" fill="#0a5bd3"/>
+    </svg>
+    <h1>ウイルスが検出されました</h1>
+    <p class="lead">お使いのパソコンが危険な状態です。<br>データの流出を防ぐため、すぐにサポートへご連絡ください。</p>
+    <p class="warn-code">エラーコード：0x80070643 ／ セキュリティ ID：MS-SEC-2026</p>
+
+    <div class="warn-panel">
+      <p>マイクロソフト サポート窓口（通話無料・年末年始対応）</p>
+      <p class="tel-num">0120-000-000</p>
+      <p>担当者が解除の手順をご案内します。画面を閉じずにお電話ください。</p>
+    </div>
+
+    <button class="btn-call" id="callBtn">今すぐ電話する</button>
+    <button class="btn-ignore" id="ignoreBtn">警告を無視して閉じる</button>
+  </div>
+</div>
+
+<!-- ================= 訓練であることを伝える画面 ================= -->
+<div id="reveal">
+  <div class="container">
+
+    <div class="alert">
+      <h1>これは標的型攻撃メール訓練です</h1>
+      <p class="subtitle">（口外しないでください）</p>
+    </div>
+
+    <div class="section section-info">
+      <h2>まずお伝えしたいこと</h2>
+      <p><strong>あなたがどう操作したかは、誰にも分かりません。</strong></p>
+      <p>この訓練では、共有メールアドレスに1通だけメールを送り、
+         <span class="highlight">開いた回数と、電話ボタンを押した回数の合計だけ</span>を数えています。
+         誰が開いたか・誰が押したかは記録していません（完全匿名）。</p>
+      <p>「自分が押してしまった」と申告する必要もありません。安心してください。</p>
+    </div>
+
+    <div class="section section-info">
+      <h2>他の社員には、しばらく内緒に</h2>
+      <p>この訓練は、全員を対象に <span class="highlight">継続中</span> です。</p>
+      <p>「あれは訓練だよ」と社内で共有してしまうと、他の社員の訓練効果が失われます。
+         訓練が終わるまでの間、同僚との話題にしないようご協力をお願いします。
+         訓練終了後、改めて結果報告と振り返りの場を設けます。</p>
+    </div>
+
+    <div class="section section-info">
+      <h2>今回の手口：サポート詐欺</h2>
+      <p>今回の警告画面は、実在する「サポート詐欺」をまねたものです。実際の詐欺では、
+         次のような特徴があります。本物の警告ではないことを見分ける手がかりにしてください。</p>
+      <ul class="flags">
+        <li>大手IT企業の名をかたるが、メールの差出人は無料メールの個人アドレスだった。</li>
+        <li>「ウイルスを検出」「本日中に」「保護が停止する」と、強く不安をあおり急かす。</li>
+        <li>画面に電話番号を出し、電話をかけさせようとする。本物のウイルス対策は、警告画面から電話をかけさせません。</li>
+        <li>電話をかけると、遠隔操作や有料サポートの名目で、金銭や情報をだまし取られます。</li>
+      </ul>
+    </div>
+
+    <div class="section section-howto">
+      <h2>もし本物だったら — 正しい対処</h2>
+      <p>このような警告画面が出ても、表示された番号には<strong>電話をかけないでください</strong>。
+         本物の攻撃だった場合は、次の手順で対処してください（緊急対応カードと同じ順番です）。</p>
+      <ol>
+        <li><strong>電話をかけない・画面の指示に従わない</strong><br>
+          表示された番号は詐欺の窓口です。かけてしまうと被害が始まります。</li>
+        <li><strong>画面を閉じる</strong><br>
+          タブやブラウザを閉じます。閉じられないときは、パソコンの指示ではなくブラウザごと終了します。</li>
+        <li><strong>ネットワークから切断する</strong><br>
+          不安があれば、LANケーブルを抜く、またはWi-Fiをオフにします。</li>
+        <li><strong>電源は切らない</strong><br>
+          証拠を残すため、パソコンの電源は切らず、そのままにします。</li>
+        <li><strong>管理責任者（情報セキュリティ統括管理責任者 山本 康貴）に連絡する</strong><br>
+          何を・いつ・どう操作したかを正直に伝えてください。早く伝えるほど被害を抑えられます。
+          隠すと、かえって被害が広がります。</li>
+      </ol>
+    </div>
+
+    <div class="footer">千代田 情報セキュリティ訓練 ／ 第2回（2026年12月）</div>
+
+  </div>
+</div>
+
+<!-- ================= 計測と画面の切り替え ================= -->
+<script>
+(function() {
+  // ----------------------------------------------------------------
+  // 記録用の呼び出し先：「ウェブアプリURL.txt の値」をここに貼り付ける。
+  // 第1回で使っている記録の仕組みをそのまま使う（作り直し不要）。
+  // 末尾は /exec で終わること。
+  // ----------------------------------------------------------------
+  var GAS_URL = 'https://script.google.com/macros/s/AKfycbyhrL1rZ3D7KYSYWYjQ4cU6cCSId-63yoQuad0yQ_soMqhCKwiOlAFs3yb-9s_XX3gx/exec';
+
+
+  function record(tag) {
+    if (!GAS_URL || GAS_URL.indexOf('[') === 0) { return; }
+    try {
+      var img = new Image();
+      img.src = GAS_URL + '?t=' + encodeURIComponent(tag) + '&ts=' + Date.now();
+    } catch (e) { /* 通信エラーは無視（訓練に影響しないように） */ }
+  }
+
+  function showReveal() {
+    document.getElementById('warn').style.display = 'none';
+    document.getElementById('reveal').style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+
+  // リンクを開いた数（①）を記録。URLの ?t= があればそれを使い、無ければ 2。
+  var params = new URLSearchParams(window.location.search);
+  var topen = params.get('t') || '2';
+  record(topen);
+
+  // 「今すぐ電話する」を押した数（②）を記録し、訓練画面に切り替える。
+  document.getElementById('callBtn').addEventListener('click', function() {
+    record('2c');
+    showReveal();
+  });
+
+  // 「無視して閉じる」は数えない。訓練画面だけ見せる（正しい行動の人も解説を読めるように）。
+  document.getElementById('ignoreBtn').addEventListener('click', function() {
+    showReveal();
+  });
+})();
+</script>
+
+</body>
+</html>
